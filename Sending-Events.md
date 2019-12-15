@@ -1,0 +1,6 @@
+Although many events are sent by the game's engine, it is common that you need to create your own events and send them yourself. This is very easy to do:
+
+1. Instantiate your event as you would any other object
+2. Call the `send` method on an `EntityRef` with your event object as a parameter
+
+Since events are essentially just regular Java objects, you can do anything with events that you could do with regular objects. This includes passing them around and modifying their data before they are sent out. It's even possible to re-send an event which has already been sent once, although this isn't recommended. If you choose to do this, however, be careful to not undermine the Entity Component System. As explained [here](https://github.com/PAndaContron/TutorialEntitySystem), ECS is used for a reason: it helps keep the code clean and modular. Try to avoid passing around events too much before sending them and stick to relying on event handlers in systems to perform actual actions. Implementing behavior in ways that don't follow the ECS often creates code which is inconsistent and hard to maintain.
